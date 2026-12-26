@@ -68,11 +68,11 @@ async def chat_completions(request: ChatRequest, authorization: str | None = Hea
             try:
                 stream = await client.chat.completions.create(model=model_id, stream=True, **payload)
                 async for chunk in stream:
-                    yield f"data: {chunk.model_dump_json()}\\n\\n"
-                yield "data: [DONE]\\n\\n"
+                    yield f"data: {chunk.model_dump_json()}\n\n"
+                yield "data: [DONE]\n\n"
             except Exception:
-                yield 'data: {"error":{"message":"Provider request failed"}}\\n\\n'
-                yield "data: [DONE]\\n\\n"
+                yield 'data: {"error":{"message":"Provider request failed"}}\n\n'
+                yield "data: [DONE]\n\n"
             finally:
                 await client.close()
         return StreamingResponse(event_stream(), media_type="text/event-stream")
